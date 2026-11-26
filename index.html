@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afridi MD — Link Your WhatsApp</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.08); }
+  }
+  @keyframes floatSlow2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-25px, 25px) scale(1.05); }
+  }
+  @keyframes codePop {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 0 rgba(37, 211, 102, 0), inset 0 2px 0 rgba(255,255,255,0.35); }
+    50% { box-shadow: 0 0 28px rgba(37, 211, 102, 0.35), inset 0 2px 0 rgba(255,255,255,0.35); }
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #070b1e 0%, #101736 45%, #0a2e2a 100%);
+    color: #fff; min-height: 100vh; display: flex; justify-content: center;
+    padding: 20px; overflow-x: hidden; position: relative;
+  }
+  .orb { position: fixed; border-radius: 50%; filter: blur(70px); opacity: 0.45; pointer-events: none; z-index: 0; }
+  .orb1 { width: 320px; height: 320px; background: #25d366; top: -60px; left: -60px; animation: floatSlow 16s ease-in-out infinite; }
+  .orb2 { width: 280px; height: 280px; background: #ffb020; bottom: -50px; right: -40px; animation: floatSlow2 18s ease-in-out infinite; }
+  .orb3 { width: 200px; height: 200px; background: #5b8cff; top: 55%; left: 60%; animation: floatSlow 20s ease-in-out infinite; }
+  /* GLASS: main shell — frosted, translucent, light border */
+  .glass-card {
+    position: relative; z-index: 1; width: 100%; max-width: 580px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 30px; padding: 26px; text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    animation: fadeUp 1s ease both;
+  }
+  .glass-card img.hero {
+    width: 100%; border-radius: 20px; margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    animation: fadeUp 1.1s ease both 0.1s;
+  }
+  h1 {
+    font-size: 30px; margin-bottom: 6px;
+    background: linear-gradient(90deg, #7be495, #ffb020);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: fadeUp 1.1s ease both 0.15s;
+  }
+  .tag { color: #ffb020; font-weight: 700; margin-bottom: 14px; animation: fadeUp 1.1s ease both 0.2s; }
+  p { color: #d3d8f0; line-height: 1.6; font-size: 15px; margin-bottom: 12px; animation: fadeUp 1.1s ease both 0.25s; }
+  h2 { font-size: 20px; margin: 26px 0 14px; text-align: left; animation: fadeUp 1.1s ease both 0.3s; }
+  /* CLAY: puffy pairing box — soft, chunky, rounded, thick soft shadows */
+  .clay-box {
+    background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 28px; padding: 22px; margin-top: 18px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -10px 20px rgba(0, 0, 0, 0.18);
+    animation: fadeUp 1.1s ease both 0.3s;
+  }
+  label { display: block; text-align: left; font-size: 14px; margin: 6px 0 8px; color: #e8ebff; }
+  /* SKEU: input as an inset physical slot */
+  input {
+    width: 100%; padding: 14px; border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.35); color: #fff; font-size: 17px; letter-spacing: 1px;
+    outline: none; transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+  input:focus { border-color: #25d366; box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(37, 211, 102, 0.25); }
+  /* CLAY + SKEU buttons: puffy gradient, glossy highlight, physical press */
+  button {
+    width: 100%; padding: 14px; border: none; border-radius: 18px; font-size: 16px; font-weight: 800;
+    cursor: pointer; margin-top: 16px; transition: transform 0.45s ease, box-shadow 0.45s ease, filter 0.45s ease;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -6px 12px rgba(0, 0, 0, 0.18);
+  }
+  button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  button:active { transform: translateY(2px) scale(0.98); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 2px 8px rgba(0, 0, 0, 0.25); }
+  #getBtn { background: linear-gradient(135deg, #25d366, #1eb856); color: #06130a; animation: glowPulse 3.5s ease-in-out infinite, fadeUp 1.1s ease both 0.4s; }
+  #getBtn:disabled { opacity: 0.6; cursor: wait; animation: none; }
+  #copyBtn { background: linear-gradient(135deg, #ffb020, #ff8a00); color: #1a1200; display: none; }
+  /* SKEU: code as a recessed physical display */
+  #result {
+    display: none; margin-top: 18px;
+    background: rgba(0, 0, 0, 0.35); border: 1px dashed rgba(255, 176, 32, 0.7);
+    border-radius: 18px; padding: 18px; animation: codePop 0.8s ease both;
+    box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  }
+  #code { font-size: 32px; letter-spacing: 6px; font-weight: 800; margin: 10px 0; color: #7be495; text-shadow: 0 2px 12px rgba(123, 228, 149, 0.4); }
+  #msg { margin-top: 14px; font-size: 14px; min-height: 20px; transition: color 0.5s ease; }
+  .err { color: #ff9a9a; }
+  .ok { color: #7be495; }
+  /* NEU: feature tiles extruded from the page tone — dual soft shadows */
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
+  .neu-tile {
+    background: #141b3d; border-radius: 22px; padding: 16px;
+    box-shadow: 9px 9px 18px rgba(0, 0, 0, 0.5), -9px -9px 18px rgba(255, 255, 255, 0.06);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    animation: fadeUp 1.1s ease both 0.35s;
+  }
+  .neu-tile:hover { transform: translateY(-3px); box-shadow: 12px 12px 22px rgba(0, 0, 0, 0.55), -9px -9px 18px rgba(255, 255, 255, 0.07); }
+  .neu-tile .icon { font-size: 26px; margin-bottom: 8px; }
+  .neu-tile b { display: block; margin-bottom: 6px; font-size: 15px; }
+  .neu-tile span { font-size: 13px; color: #c7cde8; line-height: 1.5; }
+  /* SKEU steps: glossy numbered buttons + soft cards */
+  .step { display: flex; gap: 14px; text-align: left; margin-bottom: 14px; align-items: flex-start; animation: fadeUp 1.1s ease both 0.4s; }
+  .step-num {
+    flex: 0 0 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; color: #06130a;
+    background: radial-gradient(circle at 30% 25%, #a5f3bc, #25d366 60%, #15803d);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -4px 8px rgba(0, 0, 0, 0.25);
+  }
+  .step div { font-size: 14px; color: #d3d8f0; line-height: 1.6; }
+  .step b { color: #fff; }
+  .note { font-size: 13px; color: #9aa0c5; line-height: 1.6; text-align: left; margin-top: 10px; }
+  .foot { margin-top: 22px; font-size: 13px; color: #9aa0c5; animation: fadeUp 1.1s ease both 0.5s; }
+  @media (max-width: 520px) { .features { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .orb, .glass-card, .glass-card img.hero, h1, .tag, p, h2, .clay-box, #getBtn, .neu-tile, .step, .foot { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="glass-card">
+  <img class="hero" src="afridi-md.jpg" alt="Afridi MD">
+  <h1>✦ Afridi MD ✦</h1>
+  <div class="tag">WhatsApp Bot — Link Your Number</div>
+  <p>Link your WhatsApp number to Afridi MD and get your pairing code here. No app download needed.</p>
+  <p><b>About the developer:</b> Afridi MD is made by M Ilyas Afridi, creator of the Hack Sphere X YouTube channel.</p>
+
+  <div class="clay-box">
+    <label for="number">WhatsApp number (with country code)</label>
+    <input id="number" type="tel" inputmode="numeric" placeholder="e.g. 923455376663" autocomplete="tel">
+    <button id="getBtn">Get Pair Code</button>
+    <div id="result">
+      <div>Your pairing code:</div>
+      <div id="code"></div>
+      <div style="font-size:14px;color:#d3d8f0;line-height:1.6;">Open WhatsApp → Linked Devices → Link a Device → Link with phone number instead, and enter this code. The code expires soon, so use it right away.</div>
+      <button id="copyBtn">Copy Code</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <h2>🌟 What can Afridi MD do?</h2>
+  <div class="features">
+    <div class="neu-tile"><div class="icon">🎵</div><b>Song &amp; Video Downloads</b><span>Download songs, videos, Shorts and movies with simple commands — .song, .video, .play and .movie.</span></div>
+    <div class="neu-tile"><div class="icon">🛡️</div><b>Anti-Delete &amp; Anti-Edit</b><span>Deleted and edited messages are forwarded to the owner's inbox, so nothing important disappears silently.</span></div>
+    <div class="neu-tile"><div class="icon">👥</div><b>Group Admin Tools</b><span>Tag members, promote and demote, and switch on group protections — all from chat commands.</span></div>
+    <div class="neu-tile"><div class="icon">🎮</div><b>Games &amp; Economy</b><span>Fun games, coins and XP to keep your group active and engaged.</span></div>
+    <div class="neu-tile"><div class="icon">🤖</div><b>AI &amp; Auto Replies</b><span>Ask questions, get answers, and set up automatic replies in your own style.</span></div>
+    <div class="neu-tile"><div class="icon">🎨</div><b>Stickers &amp; Media Tools</b><span>Make stickers, convert media, and use 180+ commands for everyday WhatsApp tasks.</span></div>
+  </div>
+
+  <h2>🚀 How to deploy Afridi MD on your number</h2>
+  <div class="step"><div class="step-num">1</div><div><b>Enter your number above</b> with its country code, for example 923455376663. Leading 0 is converted automatically.</div></div>
+  <div class="step"><div class="step-num">2</div><div><b>Tap Get Pair Code.</b> A code like XXXX-XXXX appears. It expires in about 60 seconds, so be ready to enter it right away.</div></div>
+  <div class="step"><div class="step-num">3</div><div><b>Open WhatsApp on your phone</b> → Settings → Linked Devices → Link a Device → choose <b>Link with phone number instead</b> → enter the code.</div></div>
+  <div class="step"><div class="step-num">4</div><div><b>Wait for the welcome message.</b> Once linked, Afridi MD sends you a welcome message. Then type <b>.menu</b> in chat to see all commands.</div></div>
+  <div class="step"><div class="step-num">5</div><div><b>To remove the bot later,</b> open Linked Devices on your phone and log out that device. Your WhatsApp account itself is never changed.</div></div>
+  <p class="note">Security note: the code is only for linking your own number. Never share a pairing code, password or OTP with anyone else, and only enter the code inside your own WhatsApp app.</p>
+  <p class="note">If WhatsApp says “Couldn’t link device”, do not try the old code again — tap Get Pair Code for a fresh code and enter it right away.</p>
+
+  <div class="foot">👑 By M Ilyas Afridi • Your number is used only to generate this pairing code.</div>
+</div>
+<script>
+  const PROXY_URL = 'https://muno-pair-proxy.vercel.app/api/pair';
+  const numEl = document.getElementById('number');
+  const btn = document.getElementById('getBtn');
+  const msg = document.getElementById('msg');
+  const result = document.getElementById('result');
+  const codeEl = document.getElementById('code');
+  const copyBtn = document.getElementById('copyBtn');
+
+  function normalize(raw) {
+    let d = String(raw || '').replace(/\D/g, '');
+    if (d.startsWith('0')) d = '92' + d.slice(1);
+    return d;
+  }
+
+  btn.addEventListener('click', async () => {
+    const number = normalize(numEl.value);
+    result.style.display = 'none';
+    copyBtn.style.display = 'none';
+    if (!/^\d{10,15}$/.test(number)) {
+      msg.textContent = 'Please enter a valid WhatsApp number with country code (e.g. 923455376663).';
+      msg.className = 'err';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Getting code…';
+    msg.textContent = 'Please wait — asking the bot for your code…';
+    msg.className = '';
+    try {
+      const res = await fetch(PROXY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ number })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.code) {
+        throw new Error(data.error || data.message || 'The bot did not return a code.');
+      }
+      codeEl.textContent = data.code;
+      result.style.display = 'block';
+      copyBtn.style.display = 'block';
+      msg.textContent = 'Code ready! Use it in WhatsApp right away — it expires soon.';
+      msg.className = 'ok';
+    } catch (e) {
+      msg.textContent = 'Could not get a code: ' + e.message + ' Please make sure the bot is running and try again.';
+      msg.className = 'err';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Get Pair Code';
+    }
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(codeEl.textContent);
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyBtn.textContent = 'Copy Code'; }, 2000);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = codeEl.textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyBtn.textContent = 'Copy Code'; }, 2000);
+    }
+  });
+</script>
+</body>
+</html>
