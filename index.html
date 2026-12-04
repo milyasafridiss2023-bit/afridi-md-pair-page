@@ -193,8 +193,9 @@
   .tile b { display: block; margin-bottom: 5px; font-size: 15px; color: #0f172a; }
   .tile span { font-size: 13px; color: #64748b; line-height: 1.55; }
   /* Commands showcase */
-  .commands { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .commands { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .cmd {
+    min-width: 0;
     background: rgba(255, 255, 255, 0.8); border: 1px solid #e2e8f0;
     border-radius: 14px; padding: 12px 14px; cursor: pointer; text-align: left;
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
@@ -314,6 +315,8 @@
     border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 999px;
   }
   .devstat b { display: block; font-size: 26px; font-weight: 900; color: #0f172a; letter-spacing: -0.02em; word-break: break-all; }
+  /* IP values: break ONLY after : or . (wbr inserted by setIpText) — never mid-group, never hidden */
+  #sum-ip, #tile-ip { word-break: normal; overflow-wrap: normal; }
   .ds-sub { display: block; font-size: 13px; color: #64748b; margin-top: 2px; }
   .apigrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
   .apitile {
@@ -405,12 +408,13 @@
   /* ---- Mobile: SAME compact 2-column layout as desktop — never stack to 1 column ---- */
   @media (max-width: 560px) {
     body { padding: 12px 12px 24px; }
-    /* Header: brand takes the full row so the subtitle wraps to 2 readable lines; pills below */
-    header { padding: 12px 14px; gap: 8px; }
+    /* Header: brand takes the full row so the subtitle wraps to 2 readable lines; pills below — all 4 in ONE row like desktop */
+    header { padding: 12px 10px; gap: 8px; }
     .brand { flex: 1 1 100%; }
     .brand-sub { font-size: 13px; line-height: 1.5; }
-    .header-pills { gap: 6px; }
+    .header-pills { gap: 5px; flex-wrap: nowrap; }
     .pill { padding: 6px 10px; font-size: 11.5px; }
+    .header-pills .pill { padding: 6px 8px; font-size: 10.5px; gap: 5px; white-space: nowrap; }
     /* Hero / banner: full artwork, never cropped */
     .hero { padding: 16px 14px; }
     .hero img.banner { aspect-ratio: 1669 / 942; object-fit: contain; height: auto; }
@@ -429,7 +433,7 @@
     .ds-ico { width: 34px; height: 34px; font-size: 18px; }
     .ds-tag { font-size: 10px; padding: 3px 8px; }
     .devstat b { font-size: 22px; word-break: normal; overflow-wrap: break-word; }
-    .devstat b#sum-ip { font-size: 14px; }
+    .devstat b#sum-ip { font-size: 14px; word-break: normal; overflow-wrap: normal; }
     .ds-sub { font-size: 12px; }
     .ds-body { gap: 8px; }
     .ring-wrap, .ring-wrap svg { width: 54px; height: 54px; }
@@ -442,13 +446,14 @@
     .at-ico { width: 30px; height: 30px; font-size: 15px; }
     .at-label { font-size: 9px; }
     .apitile b { font-size: 12px; word-break: normal; overflow-wrap: break-word; }
+    .apitile b#tile-ip { word-break: normal; overflow-wrap: normal; }
     .apitile > div { min-width: 0; }
     /* Features: stay 2-column like desktop, compact */
     .apitile.feat b { font-size: 13px; }
     .apitile .feat-sub { font-size: 11.5px; line-height: 1.45; }
-    /* Popular Commands: stay 2-column, compact */
-    .commands { grid-template-columns: 1fr 1fr; gap: 8px; }
-    .cmd { padding: 10px 12px; }
+    /* Popular Commands: stay 2-column, compact — tracks must never run past the viewport */
+    .commands { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+    .cmd { padding: 10px 12px; min-width: 0; }
     .cmd code { font-size: 13px; }
     .cmd span { font-size: 11px; }
     .filter-pills { gap: 6px; }
@@ -456,6 +461,11 @@
     /* Section headings */
     h2 { font-size: 18px; }
     .sec-head { margin: 20px 4px 10px; }
+    /* Developer Hub heading: ONE line like desktop (smaller title + pill + icon) */
+    .devhub-head { gap: 8px; }
+    .devhub-head .sec-ico { width: 34px; height: 34px; font-size: 16px; }
+    .devhub-head h2 { font-size: 14px; }
+    .devhub-head .pill { padding: 6px 9px; font-size: 11px; }
     .sec-sub { font-size: 12px; }
     /* Developer hub */
     .devhub { padding: 14px; }
@@ -635,7 +645,7 @@
   <p class="cmd-note">Tap any command to copy it, then paste it in WhatsApp after linking your number.</p>
 
 
-  <div class="sec-head">
+  <div class="sec-head devhub-head">
     <span class="sec-ico ic-orange">&#128100;</span>
     <div class="sec-title">
       <h2>Official Developer &amp; Contact Hub</h2>
@@ -800,6 +810,13 @@
     var el = document.getElementById(id);
     if (el) el.textContent = value;
   }
+  /* Render an IP address with break opportunities ONLY after : or . so it never splits mid-group. */
+  function setIpText(id, ip) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var safe = String(ip).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    el.innerHTML = safe.replace(/([:.])/g, '$1<wbr>');
+  }
   function detectOS() {
     var ua = navigator.userAgent || '';
     var p = (navigator.userAgentData && navigator.userAgentData.platform) || '';
@@ -890,9 +907,9 @@
     var info = await fetchIpInfo();
     if (info) {
       var loc = [info.city, info.country].filter(Boolean).join(', ') || 'Unavailable';
-      setText('sum-ip', info.ip);
+      setIpText('sum-ip', info.ip);
       setText('sum-ip-sub', loc);
-      setText('tile-ip', info.ip);
+      setIpText('tile-ip', info.ip);
       setText('tile-loc', info.isp ? (loc + ' \u00b7 ' + info.isp) : loc);
       setText('ring-ms-text', (info.ms != null ? info.ms + 'ms' : '\u2014'));
       setRing('ring-ms', info.ms != null ? Math.max(0.15, Math.min(1, 300 / Math.max(1, info.ms))) : 0);
