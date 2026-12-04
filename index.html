@@ -402,12 +402,68 @@
   .foot-copy b { color: #0f172a; }
   .foot-note { margin-top: 4px; font-size: 12px; color: #94a3b8; font-weight: 600; }
 
+  /* ---- Mobile: SAME compact 2-column layout as desktop — never stack to 1 column ---- */
   @media (max-width: 560px) {
-    .features, .commands, .devstats, .apigrid { grid-template-columns: 1fr; }
-    .steps-chips { grid-template-columns: 1fr 1fr; }
+    body { padding: 12px 12px 24px; }
+    /* Header: brand takes the full row so the subtitle wraps to 2 readable lines; pills below */
+    header { padding: 12px 14px; gap: 8px; }
+    .brand { flex: 1 1 100%; }
+    .brand-sub { font-size: 13px; line-height: 1.5; }
+    .header-pills { gap: 6px; }
+    .pill { padding: 6px 10px; font-size: 11.5px; }
+    /* Hero / banner: full artwork, never cropped */
+    .hero { padding: 16px 14px; }
+    .hero img.banner { aspect-ratio: 1669 / 942; object-fit: contain; height: auto; }
+    h1 { font-size: 26px; }
+    .sub { font-size: 14px; }
     .input-row { flex-direction: column; }
     #getBtn { width: 100%; }
-    h1 { font-size: 26px; }
+    .steps-chips { grid-template-columns: 1fr 1fr; }
+    /* Dark status panel */
+    .dark-panel { padding: 14px; }
+    .dark-panel .stat { padding: 8px 4px; }
+    /* Big API cards: stay 2-column, compact (smaller values + rings) */
+    .devstats { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .devstat { padding: 10px 12px; }
+    .ds-top { margin-bottom: 8px; }
+    .ds-ico { width: 34px; height: 34px; font-size: 18px; }
+    .ds-tag { font-size: 10px; padding: 3px 8px; }
+    .devstat b { font-size: 22px; word-break: normal; overflow-wrap: break-word; }
+    .devstat b#sum-ip { font-size: 14px; }
+    .ds-sub { font-size: 12px; }
+    .ds-body { gap: 8px; }
+    .ring-wrap, .ring-wrap svg { width: 54px; height: 54px; }
+    .ring-center { font-size: 18px; }
+    .ring-center.ms { font-size: 12px; }
+    .ds-badge { width: 44px; height: 44px; font-size: 20px; }
+    /* API detail tiles: stay 2-column, compact, words never break mid-word */
+    .apigrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .apitile { padding: 10px; gap: 8px; }
+    .at-ico { width: 30px; height: 30px; font-size: 15px; }
+    .at-label { font-size: 9px; }
+    .apitile b { font-size: 12px; word-break: normal; overflow-wrap: break-word; }
+    .apitile > div { min-width: 0; }
+    /* Features: stay 2-column like desktop, compact */
+    .apitile.feat b { font-size: 13px; }
+    .apitile .feat-sub { font-size: 11.5px; line-height: 1.45; }
+    /* Popular Commands: stay 2-column, compact */
+    .commands { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .cmd { padding: 10px 12px; }
+    .cmd code { font-size: 13px; }
+    .cmd span { font-size: 11px; }
+    .filter-pills { gap: 6px; }
+    .filter-pill { padding: 7px 13px; font-size: 12px; }
+    /* Section headings */
+    h2 { font-size: 18px; }
+    .sec-head { margin: 20px 4px 10px; }
+    .sec-sub { font-size: 12px; }
+    /* Developer hub */
+    .devhub { padding: 14px; }
+    .devhub-avatar { width: 72px; height: 72px; }
+    .devhub-name { font-size: 18px; }
+    .devhub-role, .devhub-loc { font-size: 12px; }
+    /* Activity feed */
+    #feed { height: 130px; }
     .dev { flex-direction: column; text-align: center; }
     .dev-info { text-align: center; }
   }
@@ -564,11 +620,11 @@
     <div class="cmd" data-cat="media" data-cmd=".play Believer"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.play Believer</code><span>MP3 Song Download</span></div>
     <div class="cmd" data-cat="media" data-cmd=".song Tu Hai Kahan"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.song Tu Hai Kahan</code><span>Search &amp; Download Songs</span></div>
     <div class="cmd" data-cat="media" data-cmd=".video funny video"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.video funny video</code><span>HD Video Download</span></div>
-    <div class="cmd" data-cat="media" data-cmd=".tiktok https://vt.tiktok.com/"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.tiktok https://vt.tiktok.com/</code><span>TikTok No Watermark</span></div>
+    <div class="cmd" data-cat="media" data-cmd=".tiktok https://vt.tiktok.com/"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.tiktok vt.tiktok.com/…</code><span>TikTok No Watermark</span></div>
     <div class="cmd" data-cat="media" data-cmd=".movie Inception"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.movie Inception</code><span>Download Movies by Name</span></div>
     <div class="cmd" data-cat="ai" data-cmd=".ai What is artificial intelligence?"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.ai What is AI?</code><span>Free Smart AI Chat</span></div>
     <div class="cmd" data-cat="group" data-cmd=".tagall"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.tagall</code><span>Mention All Members</span></div>
-    <div class="cmd" data-cat="group" data-cmd=".hidetag Urgent announcement"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.hidetag Urgent announcement</code><span>Hidden Broadcast Tag</span></div>
+    <div class="cmd" data-cat="group" data-cmd=".hidetag Urgent announcement"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.hidetag Urgent annou…</code><span>Hidden Broadcast Tag</span></div>
     <div class="cmd" data-cat="group" data-cmd=".antilink on"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.antilink on</code><span>Auto Delete Links</span></div>
     <div class="cmd" data-cat="greet" data-cmd=".goodnight"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.goodnight</code><span>Bedtime Card</span></div>
     <div class="cmd" data-cat="greet" data-cmd=".goodbye"><span class="copy-ico">&#10697;</span><span class="copied">Copied ✓</span><code>.goodbye</code><span>Goodbye Messages</span></div>
