@@ -646,7 +646,7 @@
     return 'Unavailable';
   }
   async function fetchIpInfo() {
-    var urls = ['https://ipapi.co/json/', 'https://ip-api.com/json/'];
+    var urls = ['https://ipapi.co/json/', 'https://ipwho.is/'];
     for (var i = 0; i < urls.length; i++) {
       try {
         var ctl = new AbortController();
@@ -659,7 +659,7 @@
         if (!ip) continue;
         var city = d.city || '';
         var country = d.country_name || d.country || '';
-        var isp = d.org || d.isp || '';
+        var isp = d.org || d.isp || (d.connection && (d.connection.isp || d.connection.org)) || '';
         return { ip: ip, city: city, country: country, isp: isp };
       } catch (e) { /* try the next provider */ }
     }
