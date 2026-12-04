@@ -328,6 +328,8 @@
   }
   .at-label { display: block; font-size: 10px; font-weight: 800; color: #94a3b8; letter-spacing: 0.06em; text-transform: uppercase; }
   .apitile b { display: block; font-size: 15px; font-weight: 800; color: #0f172a; margin-top: 2px; word-break: break-all; }
+  .apitile.feat b { word-break: normal; }
+  .apitile .feat-sub { display: block; font-size: 12.5px; color: #64748b; line-height: 1.45; margin-top: 2px; }
 
 
   /* ---- Round 2 polish ---- */
@@ -535,13 +537,13 @@
   </div>
 
   <h2>🌟 What can Afridi MD do?</h2>
-  <div class="features">
-    <div class="tile"><div class="icon ic-emerald">🎵</div><b>Song &amp; Video Downloads</b><span>Download songs, videos, Shorts and movies with simple commands — .song, .video, .play and .movie.</span></div>
-    <div class="tile"><div class="icon ic-sky">🛡️</div><b>Anti-Delete &amp; Anti-Edit</b><span>Deleted and edited messages are forwarded to the owner's inbox, so nothing important disappears silently.</span></div>
-    <div class="tile"><div class="icon ic-indigo">👥</div><b>Group Admin Tools</b><span>Tag members, promote and demote, and switch on group protections — all from chat commands.</span></div>
-    <div class="tile"><div class="icon ic-amber">🛡️</div><b>Group Protections</b><span>Anti-bot, anti-vortex and anti-edit guards keep your groups safe.</span></div>
-    <div class="tile"><div class="icon ic-violet">🤖</div><b>AI &amp; Auto Replies</b><span>Ask questions, get answers, and set up automatic replies in your own style.</span></div>
-    <div class="tile"><div class="icon ic-rose">🎨</div><b>Stickers &amp; Media Tools</b><span>Make stickers, convert media, and use 180+ commands for everyday WhatsApp tasks.</span></div>
+  <div class="apigrid">
+    <div class="apitile feat"><span class="at-ico ic-emerald">🎵</span><div><b>Song &amp; Video Downloads</b><span class="feat-sub">Songs, videos, Shorts &amp; movies — .song, .video, .play, .movie.</span></div></div>
+    <div class="apitile feat"><span class="at-ico ic-sky">🛡️</span><div><b>Anti-Delete &amp; Anti-Edit</b><span class="feat-sub">Deleted &amp; edited messages forwarded to the owner.</span></div></div>
+    <div class="apitile feat"><span class="at-ico ic-indigo">👥</span><div><b>Group Admin Tools</b><span class="feat-sub">Tag, promote, demote &amp; group protections from chat.</span></div></div>
+    <div class="apitile feat"><span class="at-ico ic-amber">🛡️</span><div><b>Group Protections</b><span class="feat-sub">Anti-bot, anti-vortex &amp; anti-edit guards keep your groups safe.</span></div></div>
+    <div class="apitile feat"><span class="at-ico ic-violet">🤖</span><div><b>AI &amp; Auto Replies</b><span class="feat-sub">Ask questions &amp; set up automatic replies in your style.</span></div></div>
+    <div class="apitile feat"><span class="at-ico ic-rose">🎨</span><div><b>Stickers &amp; Media Tools</b><span class="feat-sub">Stickers, media conversion &amp; 180+ commands for daily tasks.</span></div></div>
   </div>
 
   <div class="sec-head">
@@ -602,15 +604,6 @@
       <a class="contact-btn pf" href="https://ilyas-afridi-portfolio.vercel.app/" target="_blank" rel="noopener">&#127760; Portfolio</a>
     </div>
   </section>
-
-  <h2>🚀 How to link your number</h2>
-  <div class="step"><div class="step-num">1</div><div><b>Enter your number above</b> with its country code, for example 923455376663. Leading 0 is converted automatically.</div></div>
-  <div class="step"><div class="step-num">2</div><div><b>Tap Get Pair Code.</b> A code like XXXX-XXXX appears. It expires in about 60 seconds, so be ready to enter it right away.</div></div>
-  <div class="step"><div class="step-num">3</div><div><b>Open WhatsApp on your phone</b> → Settings → Linked Devices → Link a Device → choose <b>Link with phone number instead</b> → enter the code.</div></div>
-  <div class="step"><div class="step-num">4</div><div><b>Wait for the welcome message.</b> Once linked, Afridi MD sends you a welcome message. Then type <b>.menu</b> in chat to see all commands.</div></div>
-  <div class="step"><div class="step-num">5</div><div><b>To remove the bot later,</b> open Linked Devices on your phone and log out that device. Your WhatsApp account itself is never changed.</div></div>
-  <p class="note">Security note: the code is only for linking your own number. Never share a pairing code, password or OTP with anyone else, and only enter the code inside your own WhatsApp app.</p>
-  <p class="note">If WhatsApp says “Couldn’t link device”, do not try the old code again — tap Get Pair Code for a fresh code and enter it right away.</p>
 
   <div class="terminal-wrap">
     <div class="terminal-head"><span class="dot"></span>Live Bot Activity Feed<button id="clearFeed" type="button">Clear</button></div>
