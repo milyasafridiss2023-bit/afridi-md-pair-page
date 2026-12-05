@@ -131,6 +131,15 @@
   #msg { margin-top: 12px; font-size: 14px; min-height: 20px; }
   .err { color: #dc2626; }
   .ok { color: #047857; }
+  /* QR pairing section (Option C) — hidden until the proxy answers /api/qr */
+  #qrSection {
+    display: none; margin-top: 16px; text-align: center;
+    background: #f0fdf4; border: 1px dashed #10b981;
+    border-radius: 16px; padding: 16px;
+  }
+  #qrSection .qr-title { font-weight: 800; color: #047857; }
+  #qrSection img { width: 220px; height: 220px; max-width: 80%; margin: 10px auto; display: block; background: #fff; border-radius: 12px; padding: 8px; }
+  #qrSection .hint { font-size: 13px; color: #475569; line-height: 1.6; }
   /* 4-step chips under the pairing box */
   .steps-chips {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
@@ -530,6 +539,11 @@
         <button id="copyBtn">Copy Code</button>
       </div>
       <div id="msg"></div>
+      <div id="qrSection">
+        <div class="qr-title">Ya QR scan karein:</div>
+        <img id="qrImg" alt="WhatsApp pairing QR code">
+        <div class="hint">WhatsApp me Linked Devices → Link a Device → QR scan karein</div>
+      </div>
     </div>
 
     <div class="steps-chips">
@@ -684,13 +698,17 @@
 </div>
 <script>
   const PROXY_URL = 'https://muno-pair-proxy.vercel.app/api/pair';
+  const QR_URL = 'https://muno-pair-proxy.vercel.app/api/qr';
   const numEl = document.getElementById('number');
   const btn = document.getElementById('getBtn');
   const msg = document.getElementById('msg');
   const result = document.getElementById('result');
   const codeEl = document.getElementById('code');
   const copyBtn = document.getElementById('copyBtn');
+  const qrSection = document.getElementById('qrSection');
+  const qrImg = document.getElementById('qrImg');
   const feed = document.getElementById('feed');
+  let lastQr = '';
 
   function feedLog(text, cls) {
     const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
@@ -708,10 +726,65 @@
     return d;
   }
 
+  /* Friendly error text: the server's human message first, machine code only as fallback. */
+  function friendlyError(data) {
+    const code = data && data.error ? String(data.error) : '';
+    const serverMsg = data && data.message ? String(data.message) : '';
+    if (code === 'rate_limited') {
+      const secs = Number(data.retry_after_seconds);
+      if (Number.isFinite(secs) && secs > 0) {
+        const mins = Math.ceil(secs / 60);
+        return 'WhatsApp ne is number ke liye code request rok di hai — ' + mins + ' min baad try karein.';
+      }
+      return 'WhatsApp ne is number ke liye code request rok di hai — kuch der baad try karein.';
+    }
+    if (code === 'pairing_failed') {
+      return serverMsg || 'Pairing nahi ho saki — dobara try karein.';
+    }
+    if (code === 'bot_unreachable') {
+      return 'Bot se rabta nahi hua — dobara try karein.';
+    }
+    if (code === 'pairing_timeout') {
+      return 'Bot ne waqt par jawab nahi diya — dobara try karein.';
+    }
+    return serverMsg || code || 'The bot did not return a code.';
+  }
+
+  function showPairError(data) {
+    msg.textContent = friendlyError(data);
+    msg.className = 'err';
+  }
+
+  /* QR section (Option C): gated — stays hidden until the proxy answers /api/qr.
+     Any failure (404, non-JSON, no qr string) hides it silently, no error shown.
+     Refreshes on each new QR string (each Get Pair Code click re-fetches). */
+  async function fetchQr(number) {
+    try {
+      const res = await fetch(QR_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ number })
+      });
+      if (!res.ok) { qrSection.style.display = 'none'; return; }
+      const data = await res.json();
+      const qr = data && typeof data.qr === 'string' ? data.qr : '';
+      if (!qr) { qrSection.style.display = 'none'; return; }
+      if (qr === lastQr) { qrSection.style.display = 'block'; return; }
+      lastQr = qr;
+      qrImg.src = qr.indexOf('http') === 0
+        ? qr
+        : 'https://api.qrserver.com/v1/create-qr-code/?size=512x512&data=' + encodeURIComponent(qr);
+      qrSection.style.display = 'block';
+    } catch (e) {
+      qrSection.style.display = 'none';
+    }
+  }
+
   btn.addEventListener('click', async () => {
     const number = normalize(numEl.value);
     result.style.display = 'none';
     copyBtn.style.display = 'none';
+    qrSection.style.display = 'none';
     if (!/^\d{10,15}$/.test(number)) {
       msg.textContent = 'Please enter a valid WhatsApp number with country code (e.g. 923455376663).';
       msg.className = 'err';
@@ -724,6 +797,7 @@
     msg.className = '';
     feedLog('Requesting pairing code for +' + number + ' …', 's');
     try {
+      fetchQr(number); // fire-and-forget: QR section stays hidden if /api/qr is not live yet
       const res = await fetch(PROXY_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -731,7 +805,9 @@
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.code) {
-        throw new Error(data.error || data.message || 'The bot did not return a code.');
+        showPairError(data);
+        feedLog('Code request failed: ' + (data.error || data.message || 'no code returned'), 'r');
+        return;
       }
       codeEl.textContent = data.code;
       result.style.display = 'block';
